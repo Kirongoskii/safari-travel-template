@@ -116,6 +116,15 @@ export default function SafariExperience() {
 
   const quoteResult = useMemo(() => computeQuote(quote), [quote]);
 
+  useEffect(() => {
+    if (!drawerCircuit) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerCircuit(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerCircuit]);
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
