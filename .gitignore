@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*.local
+.vercel
+qa-screenshots
+*.tsbuildinfo
+next-env.d.ts
+qa.cjs
+qa-scroll.cjs

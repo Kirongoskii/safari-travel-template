@@ -1,0 +1,77 @@
+{
+  "name": "Mara & Rift — Safari Booking & Inquiry Intake",
+  "nodes": [
+    {
+      "id": "webhook-trigger",
+      "name": "Mara & Rift Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mara-rift-safari-intake",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "format-summary",
+      "name": "Format Expedition Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst data = body.data || {};\nreturn [{ json: {\n  event: body.event,\n  ref: body.ref_code,\n  expeditionSummary: body.summary,\n  whatsappMessage: body.whatsappText,\n  guest: data.guest_name,\n  phone: data.phone,\n  email: data.email,\n  circuit: data.circuit,\n  tier: data.traveler_tier,\n  guests: data.guests,\n  nights: data.nights,\n  travelDate: data.travel_date,\n  estimateKsh: data.estimated_ksh,\n  estimateUsd: data.estimated_usd,\n  subject: `New safari ${body.event === 'inquiry.created' ? 'inquiry' : 'booking request'} ${body.ref_code} — ${data.guest_name || ''}`,\n  receivedAt: new Date().toISOString()\n} }];"
+      }
+    },
+    {
+      "id": "owner-alert",
+      "name": "Email Owner Alert (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "sendTo": "owner@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.expeditionSummary }}\n\nGuest: {{ $json.guest }}\nPhone: {{ $json.phone }}\nEmail: {{ $json.email }}\nCircuit: {{ $json.circuit }}\nTier: {{ $json.tier }}\nGuests: {{ $json.guests }} · Nights: {{ $json.nights }}\nTravel date: {{ $json.travelDate }}\nEstimate: KSh {{ $json.estimateKsh }} / USD {{ $json.estimateUsd }}\n\nWhatsApp reply text:\n{{ $json.whatsappMessage }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Mara & Rift Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Expedition Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Expedition Summary": {
+      "main": [
+        [
+          {
+            "node": "Email Owner Alert (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
