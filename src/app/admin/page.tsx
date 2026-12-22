@@ -117,7 +117,7 @@ export default function AdminPage() {
       value={b.status}
       disabled={updating === b.id}
       onChange={(e) => updateStatus(b.id, e.target.value as BookingStatus)}
-      className={"border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] outline-none " + STATUS_STYLE[b.status]}
+      className={"max-w-full border px-1.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] outline-none " + STATUS_STYLE[b.status]}
     >
       {STATUSES.map((s) => (
         <option key={s} value={s} className="bg-white text-[#16120E]">
@@ -225,7 +225,7 @@ export default function AdminPage() {
             <thead className="bg-[#16120E] font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C59B5F]">
               <tr>
                 {["Ref", "Guest", "Circuit", "Tier", "Pax / Nts", "Travel", "Stay", "Estimate", "Status"].map((h) => (
-                  <th key={h} className="whitespace-nowrap px-3 py-3 font-medium">
+                  <th key={h} className="whitespace-nowrap px-2 py-3 font-medium">
                     {h}
                   </th>
                 ))}
@@ -234,21 +234,21 @@ export default function AdminPage() {
             <tbody className="divide-y divide-[#16120E]/10">
               {filtered.map((b) => (
                 <tr key={b.id} className="align-top hover:bg-[#EFE7D8]/60">
-                  <td className="whitespace-nowrap px-3 py-3 font-mono text-[12px] text-[#A44A2D]">{b.ref_code}</td>
-                  <td className="px-3 py-3">
+                  <td className="whitespace-nowrap px-2 py-3 font-mono text-[12px] text-[#A44A2D]">{b.ref_code}</td>
+                  <td className="px-2 py-3">
                     <p className="font-medium">{b.guest_name}</p>
                     <p className="text-[11px] text-[#6B5E50]">{b.phone}</p>
                   </td>
-                  <td className="min-w-[120px] px-3 py-3">{b.circuit}</td>
-                  <td className="whitespace-nowrap px-3 py-3 text-[12px]">{b.traveler_tier}</td>
-                  <td className="whitespace-nowrap px-3 py-3 font-mono tabular-nums">{b.guests} / {b.nights}</td>
-                  <td className="whitespace-nowrap px-3 py-3 font-mono text-[12px] tabular-nums">{fmtDate(b.travel_date)}</td>
-                  <td className="px-3 py-3 text-[12px]">{b.accommodation_tier}{b.include_flights ? " · Flights" : ""}</td>
-                  <td className="whitespace-nowrap px-3 py-3 font-mono text-[12px] tabular-nums">
+                  <td className="px-2 py-3">{b.circuit}</td>
+                  <td className="whitespace-nowrap px-2 py-3 text-[12px]">{b.traveler_tier}</td>
+                  <td className="whitespace-nowrap px-2 py-3 font-mono tabular-nums">{b.guests} / {b.nights}</td>
+                  <td className="whitespace-nowrap px-2 py-3 font-mono text-[12px] tabular-nums">{fmtDate(b.travel_date)}</td>
+                  <td className="px-2 py-3 text-[12px]">{b.accommodation_tier}{b.include_flights ? " · Flights" : ""}</td>
+                  <td className="whitespace-nowrap px-2 py-3 font-mono text-[12px] tabular-nums">
                     <p>{formatKsh(Number(b.estimated_ksh))}</p>
                     <p className="text-[#6B5E50]">{formatUsd(Number(b.estimated_usd))}</p>
                   </td>
-                  <td className="px-3 py-3">
+                  <td className="whitespace-nowrap px-2 py-3">
                     <StatusSelect b={b} />
                   </td>
                 </tr>
