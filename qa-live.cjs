@@ -64,13 +64,13 @@ async function go(p, id, extra = 0) {
 
   const a = await d.newPage(); attach(a, "admin");
   await a.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 90000 });
-  await a.waitForSelector("text=" + ref, { timeout: 20000 });
+  await a.locator("text=" + ref).locator("visible=true").first().waitFor({ timeout: 20000 });
   log.push("admin shows new booking: true");
   log.push("admin overflow " + await ov(a));
   await a.screenshot({ path: path.join(OUT, "final-desktop-admin.png") });
   await a.screenshot({ path: path.join(OUT, "final-desktop-admin-full.png"), fullPage: true });
   // status update
-  const row = a.locator("tr", { hasText: ref });
+  const row = a.locator("tr", { hasText: ref }).locator("visible=true").first();
   await row.locator("select").selectOption("Quoted");
   await a.waitForTimeout(1500);
   log.push("status after update: " + await row.locator("select").inputValue());
