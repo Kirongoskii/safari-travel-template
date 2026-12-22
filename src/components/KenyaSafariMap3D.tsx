@@ -466,6 +466,34 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
         lbl.style.fontSize = narrow ? "8px" : "9px";
         lbl.style.opacity = visible ? "1" : "0";
       });
+      // Separate any labels that collide as the relief orbits or the camera focuses
+      const placed = [...labelEls.values()].map((el) => {
+        const tf = el.style.transform;
+        const mm = tf.match(/translate\(\s*([-\d.]+)px,\s*([-\d.]+)px\s*\)$/);
+        return { el, x: mm ? parseFloat(mm[1]) : 0, y: mm ? parseFloat(mm[2]) : 0, base: mm ? tf.slice(0, mm.index) : tf, ok: !!mm };
+      }).filter((q) => q.ok);
+      const apply = (q: { el: HTMLElement; x: number; y: number; base: string }) => {
+        q.el.style.transform = q.base + " translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)";
+      };
+      for (let pass = 0; pass < 8; pass++) {
+        let moved = false;
+        for (let a = 0; a < placed.length; a++) for (let c = a + 1; c < placed.length; c++) {
+          const ra = placed[a].el.getBoundingClientRect(), rb = placed[c].el.getBoundingClientRect();
+          const gap = 3;
+          if (ra.left < rb.right + gap && rb.left < ra.right + gap && ra.top < rb.bottom + gap && rb.top < ra.bottom + gap) {
+            const push = (Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) + gap) / 2 + 0.5;
+            const aLower = ra.top + ra.bottom >= rb.top + rb.bottom;
+            placed[a].y += aLower ? push : -push;
+            placed[c].y += aLower ? -push : push;
+            apply(placed[a]); apply(placed[c]);
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      placed.forEach((q) => {
+        q.el.style.transform = q.base + " translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)";
+      });
     };
     animate();
     setReady(true);

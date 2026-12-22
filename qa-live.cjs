@@ -98,7 +98,6 @@ async function go(p, id, extra = 0) {
   log.push("mobile admin overflow " + await ov(ma));
   await ma.screenshot({ path: path.join(OUT, "final-mobile-admin.png") });
   await m.close();
-  await browser.close();
 
   // cleanup
   const list = await (await fetch(BASE + "/api/bookings")).json();
@@ -116,6 +115,7 @@ async function go(p, id, extra = 0) {
   await m2.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 90000 }); await m2.waitForTimeout(1500);
   await m2.screenshot({ path: path.join(OUT, "final-mobile-admin.png") });
   await d2.close(); await m3.close();
+  await browser.close();
   console.log(log.join("\n"));
   console.log("ISSUES", JSON.stringify(issues, null, 1));
 })();
