@@ -29,7 +29,7 @@ const MAP_W = 10;
       diani: { dx: 0, dy: 4, anchor: "below" },
     };
     const LABEL_POS_NARROW: Partial<Record<DestinationId, LabelPos>> = {
-      mara: { dx: -10, dy: -12, anchor: "above" },
+      mara: { dx: 44, dy: 12, anchor: "below" },
       laikipia: { dx: -12, dy: -2, anchor: "left" },
       samburu: { dx: 6, dy: -8, anchor: "above" },
       nairobi: { dx: 14, dy: 2, anchor: "right" },

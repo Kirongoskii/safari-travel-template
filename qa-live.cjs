@@ -60,8 +60,10 @@ async function go(p, id, extra = 0) {
   const ref = (await p.locator("text=/^MRE-\\d{4}$/").first().textContent()).trim();
   log.push("booking ref " + ref);
   await p.waitForTimeout(600);
-  await p.screenshot({ path: path.join(OUT, "final-desktop-booking-success.png") });
+  await p.getByText("Expedition request received").scrollIntoViewIfNeeded(); await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, "final-desktop-booking-success.png") });
 
+  const d2 = await browser.newContext({ viewport: { width: 1024, height: 540 } });
+  const m3 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2 });
   const a = await d.newPage(); attach(a, "admin");
   await a.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 90000 });
   await a.locator("text=" + ref).locator("visible=true").first().waitFor({ timeout: 20000 });
@@ -107,6 +109,13 @@ async function go(p, id, extra = 0) {
   }
   const after = await (await fetch(BASE + "/api/bookings")).json();
   log.push("bookings after cleanup " + after.bookings.length + " remaining test rows: " + after.bookings.filter((x) => x.guest_name === "QA Test Guest").length);
+  const a2 = await d2.newPage(); attach(a2, "admin-clean");
+  await a2.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 90000 }); await a2.waitForTimeout(1500);
+  await a2.screenshot({ path: path.join(OUT, "final-desktop-admin.png") });
+  const m2 = await m3.newPage(); attach(m2, "mobile-admin-clean");
+  await m2.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 90000 }); await m2.waitForTimeout(1500);
+  await m2.screenshot({ path: path.join(OUT, "final-mobile-admin.png") });
+  await d2.close(); await m3.close();
   console.log(log.join("\n"));
   console.log("ISSUES", JSON.stringify(issues, null, 1));
 })();
