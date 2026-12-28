@@ -913,8 +913,39 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
     setForm((f) => ({ ...f, [k]: v }));
   };
 
+  const bookStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateBookStep1 = (): boolean => {
+    const container = bookStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceBookStep = () => {
+    if (validateBookStep1()) setBookStep(2);
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (bookStep === 1) {
+      advanceBookStep();
+      return;
+    }
+    if (!validateBookStep1()) {
+      setBookStep(1);
+      setTimeout(() => validateBookStep1(), 0);
+      return;
+    }
     setError(null);
     setSubmitting(true);
     try {
@@ -979,30 +1010,53 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D9C9A3] text-[#A44A2D]">
                   <Check className="h-6 w-6" />
                 </span>
-                <p className="mt-5 font-mono text-[13px] text-[#5B6250] font-medium">Expedition request received</p>
+                <p className="mt-5 font-mono text-[13px] text-[#A44A2D] font-semibold">Expedition request received</p>
                 <p className="mt-2 font-serif text-[44px] leading-none">{result.ref}</p>
-                <p className="mx-auto mt-4 max-w-[420px] text-[14px] leading-relaxed text-[#5B6250]">Thank you. Keep this reference handy — our team will reach out shortly to confirm camps and flights.</p>
+                <p className="mx-auto mt-4 max-w-[440px] text-[14px] leading-relaxed text-[#5B6250]">Your safari request is in. Keep reference <strong className="text-[#2B3324]">{result.ref}</strong> handy.</p>
+                <div className="mx-auto mt-5 max-w-[440px] border border-[#2B3324]/14 bg-[#E9E6D8]/60 p-4 text-left text-[13px] leading-relaxed text-[#5B6250]">
+                  <p className="font-semibold text-[#2B3324]">What happens next</p>
+                  <ul className="mt-1.5 space-y-1">
+                    <li>1. Our team will confirm availability, tailor your camps, and share a formal proposal within one business day.</li>
+                    <li>2. You can also continue directly with your dedicated WhatsApp concierge below.</li>
+                  </ul>
+                </div>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">
-                  <a href={result.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#2B3324] px-5 py-3 font-mono text-[13px] text-[#D9C9A3] font-medium">
+                  <a href={result.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#2B3324] px-5 py-3 font-mono text-[13px] font-medium text-[#D9C9A3] transition-all hover:bg-[#3A4531] active:scale-[0.98]">
                     Continue on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                  <button type="button" onClick={() => setResult(null)} className="border border-[#2B3324]/25 px-5 py-3 font-mono text-[13px] font-medium ">
+                  <button type="button" onClick={() => { setResult(null); setBookStep(1); }} className="cursor-pointer border border-[#2B3324]/25 px-5 py-3 font-mono text-[13px] font-medium transition-all hover:border-[#2B3324] active:scale-[0.98]">
                     New request
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={submit} className="space-y-6">
+              <form
+                onSubmit={submit}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && bookStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                    e.preventDefault();
+                    advanceBookStep();
+                  }
+                }}
+                onInvalidCapture={(e) => {
+                  if (bookStep === 2 && bookStep1Ref.current?.contains(e.target as Node)) {
+                    e.preventDefault();
+                    const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                    setBookStep(1);
+                    setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+                  }
+                }}
+                className="space-y-6"
+              >
                 <div>
                   <div className="flex items-center justify-between text-[12px] font-medium text-[#5B6250]">
                     <span>Step {bookStep} of 2 · {bookStep === 1 ? "Your details & travel date" : "Safari & camp preferences"}</span>
-                    <span className="font-mono text-[#A44A2D]">{bookStep === 1 ? "40%" : "82%"}</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#2B3324]/10" role="progressbar" aria-valuenow={bookStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="h-full bg-[#A44A2D] transition-all duration-300" style={{ width: bookStep === 1 ? "40%" : "82%" }} />
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#2B3324]/10" role="progressbar" aria-valuenow={bookStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${bookStep} of 2`}>
+                    <div className="h-full bg-[#A44A2D] transition-all duration-300" style={{ width: bookStep === 1 ? "35%" : "80%" }} />
                   </div>
                 </div>
-                <div className={bookStep === 1 ? "grid gap-6 sm:grid-cols-2" : "hidden"}>
+                <div ref={bookStep1Ref} className={bookStep === 1 ? "grid gap-6 sm:grid-cols-2" : "hidden"}>
                 <label className="block">
                   <span className={label}>Full name *</span>
                   <input required value={form.guest_name} onChange={(e) => update("guest_name", e.target.value)} className={field} placeholder="Amina Odhiambo" />
@@ -1020,7 +1074,7 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
                   <input type="date" value={form.travel_date} onChange={(e) => update("travel_date", e.target.value)} className={field} />
                 </label>
                 <div className="sm:col-span-2">
-                  <button type="button" onClick={() => setBookStep(2)} data-step-next className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#A44A2D] px-7 py-3.5 text-[14px] font-semibold text-[#F6F3EA] transition-all hover:bg-[#8C3D24] active:scale-[0.98] cursor-pointer sm:w-auto">
+                  <button type="button" onClick={advanceBookStep} data-step-next className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#A44A2D] px-7 py-3.5 text-[14px] font-semibold text-[#F6F3EA] transition-all hover:bg-[#8C3D24] active:scale-[0.98] cursor-pointer sm:w-auto">
                     Continue to safari options <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
