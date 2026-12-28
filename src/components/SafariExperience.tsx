@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import EditorialReveal from "@/components/EditorialReveal";
 import AiConcierge from "@/components/AiConcierge";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import {
   ACCOMMODATION_TIERS,
   BRAND,
@@ -857,6 +858,7 @@ export default function SafariExperience() {
         </aside>
       </div>
 
+      <MobileStickyCta hidden={plannerOpen || menuOpen} />
       <AiConcierge open={plannerOpen} onOpenChange={setPlannerOpen} onAction={handlePlannerAction} />
     </div>
   );
@@ -877,6 +879,7 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
     includeFlights: quote.includeFlights,
     notes: "",
   });
+  const [bookStep, setBookStep] = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ ref: string; whatsappUrl: string } | null>(null);
@@ -989,7 +992,17 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
                 </div>
               </div>
             ) : (
-              <form onSubmit={submit} className="grid gap-6 sm:grid-cols-2">
+              <form onSubmit={submit} className="space-y-6">
+                <div>
+                  <div className="flex items-center justify-between text-[12px] font-medium text-[#5B6250]">
+                    <span>Step {bookStep} of 2 · {bookStep === 1 ? "Your details & travel date" : "Safari & camp preferences"}</span>
+                    <span className="font-mono text-[#A44A2D]">{bookStep === 1 ? "40%" : "82%"}</span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#2B3324]/10" role="progressbar" aria-valuenow={bookStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="h-full bg-[#A44A2D] transition-all duration-300" style={{ width: bookStep === 1 ? "40%" : "82%" }} />
+                  </div>
+                </div>
+                <div className={bookStep === 1 ? "grid gap-6 sm:grid-cols-2" : "hidden"}>
                 <label className="block">
                   <span className={label}>Full name *</span>
                   <input required value={form.guest_name} onChange={(e) => update("guest_name", e.target.value)} className={field} placeholder="Amina Odhiambo" />
@@ -1006,6 +1019,13 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
                   <span className={label}>Preferred travel date</span>
                   <input type="date" value={form.travel_date} onChange={(e) => update("travel_date", e.target.value)} className={field} />
                 </label>
+                <div className="sm:col-span-2">
+                  <button type="button" onClick={() => setBookStep(2)} data-step-next className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#A44A2D] px-7 py-3.5 text-[14px] font-semibold text-[#F6F3EA] transition-all hover:bg-[#8C3D24] active:scale-[0.98] cursor-pointer sm:w-auto">
+                    Continue to safari options <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+                </div>
+                <div className={bookStep === 2 ? "grid gap-6 sm:grid-cols-2" : "hidden"}>
                 <label className="block sm:col-span-2">
                   <span className={label}>Safari</span>
                   <select
@@ -1061,9 +1081,15 @@ function BookingDesk({ prefill, quote }: { prefill: BookingPrefill | null; quote
                   <p className="font-mono text-[11px] tabular-nums text-[#5B6250]">
                     Estimate · {formatKsh(live.totalKsh)} / {formatUsd(live.totalUsd)}
                   </p>
-                  <button type="submit" disabled={submitting} className="inline-flex items-center gap-3 bg-[#A44A2D] px-7 py-3.5 font-mono text-[13px] text-[#F6F3EA] transition-colors hover:bg-[#8C3D24] disabled:opacity-60 font-medium">
-                    {submitting ? "Sending…" : "Send Booking Request"} <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button type="button" onClick={() => setBookStep(1)} className="min-h-[48px] border border-[#2B3324]/25 px-4 text-[13.5px] font-medium text-[#2B3324] hover:border-[#2B3324] cursor-pointer">
+                      ← Back
+                    </button>
+                    <button type="submit" disabled={submitting} className="inline-flex min-h-[48px] items-center gap-3 bg-[#A44A2D] px-7 py-3.5 font-mono text-[13px] text-[#F6F3EA] transition-all hover:bg-[#8C3D24] active:scale-[0.98] disabled:opacity-60 font-medium cursor-pointer">
+                      {submitting ? "Sending…" : "Send Booking Request"} <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
                 </div>
               </form>
             )}
