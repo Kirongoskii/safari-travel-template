@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --espresso: #16120E;
-  --espresso-2: #1F1914;
-  --espresso-3: #2A221B;
-  --parchment: #F7F2E8;
-  --parchment-2: #EFE7D8;
-  --brass: #C59B5F;
-  --brass-light: #DDBB86;
+  --espresso: #2B3324;
+  --espresso-2: #343D2C;
+  --espresso-3: #3E4835;
+  --parchment: #F6F3EA;
+  --parchment-2: #E9E6D8;
+  --brass: #D9C9A3;
+  --brass-light: #E8DCC0;
   --terracotta: #A44A2D;
-  --ink: #16120E;
-  --ink-muted: #6B5E50;
+  --ink: #2B3324;
+  --ink-muted: #5B6250;
   --hairline: rgba(22, 18, 14, 0.14);
   --hairline-light: rgba(247, 242, 232, 0.16);
 }
@@ -18,7 +18,7 @@
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+  --font-mono: var(--font-jakarta), system-ui, sans-serif;
 }
 
 html {
@@ -36,7 +36,7 @@ body {
 }
 
 ::selection {
-  background: rgba(197, 155, 95, 0.35);
+  background: rgba(217, 201, 163, 0.45);
 }
 
 /* Editorial motion — intentionally active regardless of OS reduced-motion setting */
@@ -99,11 +99,7 @@ body {
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lantern-bg {
-  background-image:
-    radial-gradient(55% 45% at 12% 10%, rgba(197, 155, 95, 0.16) 0%, rgba(22, 18, 14, 0) 70%),
-    radial-gradient(45% 40% at 88% 85%, rgba(164, 74, 45, 0.14) 0%, rgba(22, 18, 14, 0) 68%);
-}
+.lantern-bg { background-image: none; }
 
 .grain::before {
   content: "";

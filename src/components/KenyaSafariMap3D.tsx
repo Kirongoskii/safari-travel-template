@@ -49,7 +49,7 @@ function makeTexture(kind: "sandstone" | "ocean"): THREE.CanvasTexture {
   c.height = 512;
   const ctx = c.getContext("2d")!;
   if (kind === "sandstone") {
-    ctx.fillStyle = "#D9C39C";
+    ctx.fillStyle = "#D9C9A3";
     ctx.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 5200; i++) {
       const v = Math.random();
@@ -67,9 +67,9 @@ function makeTexture(kind: "sandstone" | "ocean"): THREE.CanvasTexture {
       ctx.stroke();
     }
   } else {
-    ctx.fillStyle = "#1C1712";
+    ctx.fillStyle = "#313A29";
     ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = "rgba(197,155,95,0.07)";
+    ctx.strokeStyle = "rgba(217,201,163,0.07)";
     for (let i = 0; i < 512; i += 16) {
       ctx.beginPath();
       ctx.moveTo(i, 0);
@@ -144,7 +144,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
     key.shadow.camera.top = 12;
     key.shadow.camera.bottom = -12;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc59b5f, 0.9);
+    const rim = new THREE.DirectionalLight(0xd9c9a3, 0.9);
     rim.position.set(8, 4, -6);
     scene.add(rim);
 
@@ -154,21 +154,21 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
     // Base plinth (brushed dark timber with brass inlay)
     const plinth = new THREE.Mesh(
       new THREE.BoxGeometry(13.6, 0.42, 13.6),
-      new THREE.MeshStandardMaterial({ color: 0x241c15, roughness: 0.55, metalness: 0.25 })
+      new THREE.MeshStandardMaterial({ color: 0x36402c, roughness: 0.55, metalness: 0.25 })
     );
     plinth.position.y = -0.62;
     plinth.receiveShadow = true;
     root.add(plinth);
     const inlay = new THREE.Mesh(
       new THREE.BoxGeometry(13.1, 0.02, 13.1),
-      new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.8, map: makeTexture("ocean") })
+      new THREE.MeshStandardMaterial({ color: 0x2b3324, roughness: 0.8, map: makeTexture("ocean") })
     );
     inlay.position.y = -0.4;
     inlay.receiveShadow = true;
     root.add(inlay);
     const brassFrame = new THREE.Mesh(
       new THREE.BoxGeometry(13.7, 0.06, 13.7),
-      new THREE.MeshStandardMaterial({ color: 0xc59b5f, roughness: 0.3, metalness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.3, metalness: 0.85 })
     );
     brassFrame.position.y = -0.82;
     root.add(brassFrame);
@@ -185,8 +185,8 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
     const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 8 });
     geo.rotateX(-Math.PI / 2);
     const sandTex = makeTexture("sandstone");
-    const sideMat = new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.5, metalness: 0.35 });
-    const topMat = new THREE.MeshStandardMaterial({ map: sandTex, color: 0xe6d3ae, roughness: 0.82, metalness: 0.05 });
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0x6b6a4a, roughness: 0.5, metalness: 0.35 });
+    const topMat = new THREE.MeshStandardMaterial({ map: sandTex, color: 0xd8d2b8, roughness: 0.82, metalness: 0.05 });
     const land = new THREE.Mesh(geo, [topMat, sideMat]);
     land.castShadow = true;
     land.receiveShadow = true;
@@ -200,7 +200,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
     edgePts.push(edgePts[0].clone());
     const coast = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(edgePts),
-      new THREE.LineBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.9 })
+      new THREE.LineBasicMaterial({ color: 0xd9c9a3, transparent: true, opacity: 0.9 })
     );
     root.add(coast);
 
@@ -218,7 +218,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
     }
 
     // Relief bumps: Rift escarpment, Mt Kenya, Kilimanjaro side
-    const hillMat = new THREE.MeshStandardMaterial({ color: 0xcdb389, roughness: 0.85 });
+    const hillMat = new THREE.MeshStandardMaterial({ color: 0xb9b394, roughness: 0.85 });
     const hills: [number, number, number, number][] = [
       [36.8, -0.15, 0.55, 0.22],
       [37.3, -0.15, 0.5, 0.34],
@@ -253,20 +253,20 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
       const isHub = d.id === "nairobi";
       const pin = new THREE.Mesh(
         isHub ? new THREE.CylinderGeometry(0.13, 0.17, 0.42, 20) : new THREE.SphereGeometry(0.15, 24, 24),
-        new THREE.MeshStandardMaterial({ color: isHub ? 0xa44a2d : 0xc59b5f, roughness: 0.28, metalness: 0.8, emissive: 0x000000 })
+        new THREE.MeshStandardMaterial({ color: isHub ? 0xa44a2d : 0xd9c9a3, roughness: 0.28, metalness: 0.8, emissive: 0x000000 })
       );
       pin.position.y = isHub ? 0.21 : 0.2;
       pin.castShadow = true;
       pin.userData.id = d.id;
       g.add(pin);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 8), new THREE.MeshStandardMaterial({ color: 0xc59b5f, metalness: 0.9, roughness: 0.3 }));
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 8), new THREE.MeshStandardMaterial({ color: 0xd9c9a3, metalness: 0.9, roughness: 0.3 }));
       if (!isHub) {
         stem.position.y = 0.08;
         g.add(stem);
       }
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(0.24, 0.3, 40),
-        new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xd9c9a3, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.01;
@@ -281,7 +281,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
       btn.setAttribute("aria-label", "Focus " + d.name);
       btn.dataset.dest = d.id;
       btn.style.cssText =
-        "position:absolute;left:0;top:0;transform:translate(-50%,-130%);white-space:nowrap;font:500 9px/1 var(--font-mono-code, ui-monospace, monospace);letter-spacing:.16em;padding:5px 7px;border:1px solid rgba(197,155,95,.55);background:rgba(22,18,14,.82);color:#F7F2E8;cursor:pointer;pointer-events:auto;transition:background .3s,color .3s,border-color .3s;";
+        "position:absolute;left:0;top:0;transform:translate(-50%,-130%);white-space:nowrap;font:500 11px/1 var(--font-jakarta, sans-serif);padding:5px 7px;border:1px solid rgba(217,201,163,.55);background:rgba(43,51,36,.82);color:#F6F3EA;cursor:pointer;pointer-events:auto;transition:background .3s,color .3s,border-color .3s;";
       btn.onclick = () => onSelectRef.current(d.id);
       labelLayer.appendChild(btn);
       labelEls.set(d.id, btn);
@@ -295,7 +295,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
       const mid = hub.clone().lerp(end, 0.5);
       mid.y += 0.9 + hub.distanceTo(end) * 0.32;
       const curve = new THREE.QuadraticBezierCurve3(hub.clone().setY(topY + 0.35), mid, end.clone().setY(topY + 0.22));
-      const mat = new THREE.MeshStandardMaterial({ color: 0xc59b5f, emissive: 0xc59b5f, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.75 });
+      const mat = new THREE.MeshStandardMaterial({ color: 0xd9c9a3, emissive: 0xd9c9a3, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.75 });
       const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.022, 8, false), mat);
       root.add(tube);
       const traveler = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffe6b8 }));
@@ -326,20 +326,20 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
         const active = key2 === id;
         (mk.pin.material as THREE.MeshStandardMaterial).emissive.set(active ? 0xa44a2d : 0x000000);
         (mk.pin.material as THREE.MeshStandardMaterial).emissiveIntensity = active ? 0.9 : 0;
-        (mk.ring.material as THREE.MeshBasicMaterial).color.set(active ? 0xf1d3a0 : 0xc59b5f);
+        (mk.ring.material as THREE.MeshBasicMaterial).color.set(active ? 0xf1d3a0 : 0xd9c9a3);
         (mk.ring.material as THREE.MeshBasicMaterial).opacity = active ? 1 : 0.5;
       });
       arcs.forEach((a, key2) => {
         const active = key2 === id || id === "nairobi";
         a.mat.opacity = active ? 1 : 0.28;
         a.mat.emissiveIntensity = key2 === id ? 1.3 : id === "nairobi" ? 0.45 : 0.12;
-        a.mat.color.set(key2 === id ? 0xf0c98a : 0xc59b5f);
+        a.mat.color.set(key2 === id ? 0xf0c98a : 0xd9c9a3);
       });
       labelEls.forEach((el, key2) => {
         const active = key2 === id;
-        el.style.background = active ? "#C59B5F" : "rgba(22,18,14,.82)";
-        el.style.color = active ? "#16120E" : "#F7F2E8";
-        el.style.borderColor = active ? "#C59B5F" : "rgba(197,155,95,.55)";
+        el.style.background = active ? "#D9C9A3" : "rgba(43,51,36,.82)";
+        el.style.color = active ? "#2B3324" : "#F6F3EA";
+        el.style.borderColor = active ? "#D9C9A3" : "rgba(217,201,163,.55)";
       });
     };
     applySelectionRef.current = applySelection;
@@ -521,15 +521,15 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
 
   if (failed) {
     return (
-      <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 bg-[#1C1712] p-6 text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C59B5F]">Kenya Safari Circuit</p>
+      <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 bg-[#313A29] p-6 text-center">
+        <p className="font-mono text-[13px] text-[#D9C9A3] font-medium">Kenya Safari Circuit</p>
         <div className="grid grid-cols-2 gap-2">
           {DESTINATIONS.map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => onSelect(d.id)}
-              className={"border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] " + (selected === d.id ? "border-[#C59B5F] bg-[#C59B5F] text-[#16120E]" : "border-[#C59B5F]/40 text-[#F7F2E8]")}
+              className={"border px-3 py-2 font-mono text-[13px] font-medium " + (selected === d.id ? "border-[#D9C9A3] bg-[#D9C9A3] text-[#2B3324]" : "border-[#D9C9A3]/40 text-[#F6F3EA]")}
             >
               {d.name}
             </button>
@@ -544,7 +544,7 @@ export default function KenyaSafariMap3D({ selected, onSelect }: Props) {
       <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" aria-label="Interactive 3D relief map of Kenya's safari circuit" role="img" />
       <div ref={labelLayerRef} className="pointer-events-none absolute inset-0 overflow-hidden" />
       {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#C59B5F] animate-soft-pulse">
+        <div className="absolute inset-0 flex items-center justify-center font-mono text-[13px] text-[#D9C9A3] animate-soft-pulse font-medium">
           Plotting circuit…
         </div>
       )}
