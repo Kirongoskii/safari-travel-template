@@ -260,22 +260,13 @@ export default function SafariExperience() {
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-6 pt-[96px] md:px-10 md:pb-8 md:pt-[110px] short:pt-[88px] short:pb-5">
-          <div className="max-w-[860px]">
-            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(2.7rem,6.4vw,6rem)] short:text-[clamp(2.4rem,9.5svh,4.6rem)] font-normal leading-[1] tracking-[-0.025em]">
-              Kenya, unhurried and wild.
+          <div className="mx-auto max-w-[820px] text-center">
+            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(2.4rem,5.4vw,4.9rem)] short:text-[clamp(2.2rem,8.5svh,4.2rem)] font-normal leading-[1.04] tracking-[-0.02em]">
+              Private Kenyan safaris from the Maasai Mara to Diani Beach.
             </h1>
-            <p className="animate-editorial-delay-2 mt-4 short:mt-3 max-w-[520px] text-[15px] leading-relaxed text-[#F6F3EA]/85 md:mt-5 md:text-[17px]">
-              Private safaris from the Maasai Mara to Diani&apos;s beaches, flown from Wilson Airport and led by guides who grew up here.
+            <p className="animate-editorial-delay-2 mx-auto mt-4 short:mt-3 max-w-[560px] text-[15px] leading-relaxed text-[#F6F3EA]/88 md:mt-5 md:text-[17px]">
+              Fly directly from Wilson Airport to small tented camps and coastal retreats, led by Kenyan guides who know every reserve by heart.
             </p>
-            <div className="animate-editorial-delay-3 mt-5 short:mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-7">
-              <a href="#circuits" className="group inline-flex items-center gap-3 bg-[#F6F3EA] px-6 py-3.5 text-[14px] font-medium text-[#2B3324] transition-colors hover:bg-[#E8DCC0]">
-                Explore safaris
-                <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
-              </a>
-              <button type="button" onClick={() => setPlannerOpen(true)} className="inline-flex items-center py-2 text-[14px] font-medium text-[#F6F3EA] underline decoration-[#F6F3EA]/40 underline-offset-[6px] transition-colors hover:decoration-[#F6F3EA]">
-                Ask a question
-              </button>
-            </div>
           </div>
 
           {/* Expedition Quick-Start Bar */}

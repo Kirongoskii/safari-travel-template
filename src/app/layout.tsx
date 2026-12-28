@@ -15,7 +15,7 @@ const jakarta = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Mara & Rift Expeditions — Bespoke Private Kenyan Safaris & Coast Retreats",
+  title: "Private Kenya safaris & Diani retreats | Mara & Rift Expeditions",
   description:
     "Private Kenyan safaris, luxury tented camps and Indian Ocean retreats, flown from Wilson Airport, Nairobi. See prices in KSh or USD and plan your trip with us.",
   openGraph: {
