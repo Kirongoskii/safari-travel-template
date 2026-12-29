@@ -83,6 +83,7 @@ function Logo({ dark = false }: { dark?: boolean }) {
 }
 
 export default function SafariExperience() {
+  const [activeRegionIdx, setActiveRegionIdx] = useState<number>(0);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [plannerOpen, setPlannerOpen] = useState(false);
@@ -256,18 +257,18 @@ export default function SafariExperience() {
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#2B3324] text-[#F6F3EA]">
         <div className="absolute inset-0">
           <img src="/images/hero-mara.webp" alt="Luxury canvas safari suite deck overlooking the Maasai Mara at sunset" className="animate-hero-kenburns h-full w-full object-cover object-[60%_50%]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2B3324]/80 via-[#2B3324]/35 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2B3324]/90 via-[#2B3324]/5 to-[#2B3324]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1A2016]/82 via-[#1A2016]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A2016]/94 via-[#1A2016]/24 to-[#1A2016]/45" />
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-6 pt-[96px] md:px-10 md:pb-8 md:pt-[110px] short:pt-[88px] short:pb-5">
-          <div className="mx-auto max-w-[820px] text-center">
-            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(2.4rem,5.4vw,4.9rem)] short:text-[clamp(2.2rem,8.5svh,4.2rem)] font-normal leading-[1.04] tracking-[-0.02em]">
-              Private Kenyan safaris from the Maasai Mara to Diani Beach.
-            </h1>
-            <p className="animate-editorial-delay-2 mx-auto mt-4 short:mt-3 max-w-[560px] text-[15px] leading-relaxed text-[#F6F3EA]/88 md:mt-5 md:text-[17px]">
-              Fly directly from Wilson Airport to small tented camps and coastal retreats, led by Kenyan guides who know every reserve by heart.
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-7 pt-[104px] md:px-10 md:pb-9 md:pt-[120px] short:pt-[88px] short:pb-5">
+          <div className="max-w-5xl">
+            <p className="mb-3 font-mono text-[13.5px] font-medium text-[#E5BC6E]">
+              Direct bush flights from Wilson Airport · Private Kenyan guides
             </p>
+            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(3.1rem,7.2vw,6.6rem)] short:text-[clamp(2.6rem,9svh,4.8rem)] font-normal leading-[0.93] tracking-[-0.03em] text-[#FAF6EC] drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
+              Private Kenyan safaris, Mara to Diani.
+            </h1>
           </div>
 
           {/* Expedition Quick-Start Bar */}
@@ -369,6 +370,68 @@ export default function SafariExperience() {
       </section>
 
       {/* ============ CIRCUITS ============ */}
+      
+      {/* TYPOGRAPHY-LED REGION SELECTOR */}
+      <section className="border-y border-[#F6F3EA]/10 bg-[#1B2117] px-5 py-20 text-[#FAF6EC] md:px-10 md:py-28">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="mb-6 font-mono text-[13px] text-[#E5BC6E]">Where will your flight land?</p>
+          {(() => {
+            const regions = [
+              {
+                word: "MARA",
+                desc: "Private conservancy camps outside the main crowds — dawn lion tracks, river crossings, and sundowners on the escarpment.",
+                meta: "45 min flight from Nairobi · Year-round big cats",
+              },
+              {
+                word: "SAMBURU",
+                desc: "Red-earth northern wilderness along the Ewaso Nyiro river, home to reticulated giraffe, Grevy’s zebra, and Samburu guides.",
+                meta: "75 min flight · Untouched northern frontier",
+              },
+              {
+                word: "DIANI",
+                desc: "Barefoot coral-sand villas and dhow sails on the Indian Ocean to unwind after five mornings in the bush.",
+                meta: "Direct Mara-to-coast flights · Private beach villas",
+              },
+            ];
+            const cur = regions[activeRegionIdx] ?? regions[0];
+            return (
+              <div className="grid items-end gap-10 lg:grid-cols-12">
+                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Safari regions">
+                  {regions.map((r, idx) => {
+                    const isSel = idx === activeRegionIdx;
+                    return (
+                      <button
+                        key={r.word}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSel}
+                        onClick={() => setActiveRegionIdx(idx)}
+                        className={
+                          "cursor-pointer text-left font-serif text-[clamp(3.4rem,8.4vw,7rem)] leading-[0.92] tracking-[-0.03em] transition-colors " +
+                          (isSel ? "text-[#E5BC6E]" : "text-[#FAF6EC]/20 hover:text-[#FAF6EC]/60")
+                        }
+                      >
+                        {r.word}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="border-t border-[#F6F3EA]/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+                  <p className="text-[19px] leading-relaxed text-[#FAF6EC]/90">{cur.desc}</p>
+                  <p className="mt-4 font-mono text-[13px] text-[#E5BC6E]">{cur.meta}</p>
+                  <a
+                    href="#quote"
+                    className="mt-7 inline-flex items-center gap-2.5 bg-[#E5BC6E] px-7 py-3.5 text-[14px] font-semibold text-[#1B2117] transition hover:bg-[#F0CB85]"
+                  >
+                    Price a {cur.word.toLowerCase()} itinerary <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      </section>
+
       <section id="circuits" className="scroll-mt-16 bg-[#E9E6D8] px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1440px]">
           <EditorialReveal className="flex flex-col gap-8 border-b border-[#2B3324]/14 pb-8 md:flex-row md:items-end md:justify-between">
