@@ -88,6 +88,7 @@ export default function SafariExperience() {
   const [plannerOpen, setPlannerOpen] = useState(false);
   const [priceMode, setPriceMode] = useState<"resident" | "international">("international");
   const [drawerCircuit, setDrawerCircuit] = useState<Circuit | null>(null);
+  const [featuredCircuitId, setFeaturedCircuitId] = useState<string>(CIRCUITS[0].id);
   const [mapDest, setMapDest] = useState<DestinationId>("mara");
   const [quote, setQuote] = useState<QuoteState>({
     circuitId: "mara-migration",
@@ -360,10 +361,7 @@ export default function SafariExperience() {
             <div className="relative ml-auto aspect-[4/5] w-[88%] overflow-hidden">
               <img src="/images/wildlife-amboseli.webp" alt="Elephants crossing Amboseli beneath Mount Kilimanjaro" className="animate-drift h-full w-full object-cover" />
             </div>
-            <div className="absolute -bottom-8 left-0 w-[52%] border border-[#2B3324]/12 bg-[#F6F3EA] p-2 shadow-[0_30px_60px_-30px_rgba(22,18,14,0.45)]">
-              <img src="/images/camp-dining.webp" alt="Lantern-lit bush dinner under an acacia tree" className="aspect-[4/3] w-full object-cover" />
-              <p className="px-1 pb-1 pt-2 font-mono text-[13px] text-[#5B6250] font-medium">Bush dinner in Mara North</p>
-            </div>
+
           </EditorialReveal>
         </div>
       </section>
@@ -392,90 +390,141 @@ export default function SafariExperience() {
             </div>
           </EditorialReveal>
 
-          {/* Typographic Expedition Route Log */}
-          <ol className="mt-8 divide-y divide-[#2B3324]/15 border-b border-[#2B3324]/15">
-            {CIRCUITS.map((c, idx) => (
-              <li key={`log-${c.id}`}>
-                <button
-                  type="button"
-                  onClick={() => setDrawerCircuit(c)}
-                  className="group grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-baseline gap-4 py-4 text-left transition-colors hover:bg-[#DFDAC8]/55 sm:gap-8 sm:px-3"
-                >
-                  <span className="font-mono text-[13px] font-semibold text-[#6F4C24]">
-                    0{idx + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <span className="font-serif text-[22px] leading-tight text-[#2B3324] group-hover:text-[#6F4C24] sm:text-[28px]">
-                      {c.name}
-                    </span>
-                    <span className="ml-3 hidden font-mono text-[12.5px] text-[#5B6250] md:inline">
-                      {c.days} days · Best {c.season}
-                    </span>
-                  </div>
-                  <span className="flex shrink-0 items-center gap-3 font-mono text-[13.5px] font-semibold tabular-nums text-[#2B3324]">
-                    {priceMode === "resident" ? formatKsh(c.residentKsh) : formatUsd(c.intlUsd)}
-                    <ArrowRight className="h-3.5 w-3.5 text-[#6F4C24] transition-transform group-hover:translate-x-1" />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
-            {CIRCUITS.map((c, i) => (
-              <EditorialReveal key={c.id} delayMs={i * 90}>
-                <article className="group relative flex h-full flex-col overflow-hidden bg-[#2B3324] text-[#F6F3EA]">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={c.image} alt={c.name} className="h-full w-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.07]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B3324] via-[#2B3324]/10 to-transparent" />
-                    <span className="absolute right-4 top-4 bg-[#F6F3EA] px-2.5 py-1 text-[12.5px] font-medium text-[#2B3324]">
-                      Best {c.season}
-                    </span>
-                    <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
-                      <h3 className="font-serif text-[24px] leading-[1.1] md:text-[30px]">{c.name}</h3>
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-6 md:pb-6">
-                    <p className="text-[13.5px] leading-relaxed text-[#F6F3EA]/72">{c.tagline}</p>
-                    <ul className="mt-4 grid gap-1.5 border-t border-[#F6F3EA]/12 pt-4 sm:grid-cols-1">
-                      {c.highlights.map((h) => (
-                        <li key={h} className="flex items-center gap-2.5 text-[12.5px] text-[#F6F3EA]/80">
-                          <span className="h-1 w-1 rotate-45 bg-[#D9C9A3]" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-[#F6F3EA]/12 pt-4">
-                      <div>
-                        <p className="font-mono text-[13px] text-[#F6F3EA]/55 font-medium">From, per person sharing</p>
-                        <p className="mt-1 font-mono text-[20px] tabular-nums text-[#E8DCC0] transition-all duration-500">
-                          {priceMode === "resident" ? formatKsh(c.residentKsh) : formatUsd(c.intlUsd)}
-                        </p>
-                        <p className="font-mono text-[12px] tabular-nums text-[#F6F3EA]/60">
-                          {priceMode === "resident" ? "≈ " + formatUsd(c.residentKsh / 129.5) : "≈ " + formatKsh(c.intlUsd * 129.5)} · {c.days} days / {c.defaultNights} nights
-                        </p>
-                      </div>
-                      <div className="flex gap-2">
-                        <button type="button" onClick={() => setDrawerCircuit(c)} className="border border-[#F6F3EA]/30 px-4 py-2.5 font-mono text-[13px] transition-colors hover:border-[#D9C9A3] hover:text-[#D9C9A3] font-medium">
-                          Itinerary
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            selectCircuitEverywhere(c.id);
-                            applyPrefill({ circuitId: c.id, tier: priceMode === "resident" ? "Kenya Resident KSh" : "International USD" });
-                            scrollTo("quote");
-                          }}
-                          className="inline-flex items-center gap-2 bg-[#D9C9A3] px-4 py-2.5 font-mono text-[13px] text-[#2B3324] transition-colors hover:bg-[#E8DCC0] font-medium"
+          {/* One presentation: typographic itinerary with the selected safari's photograph */}
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <ol className="border-t border-[#2B3324]/25 lg:col-span-7">
+              {CIRCUITS.map((c, idx) => {
+                const selected = c.id === featuredCircuitId;
+                return (
+                  <li key={c.id} className="border-b border-[#2B3324]/25">
+                    <button
+                      type="button"
+                      onClick={() => setFeaturedCircuitId(c.id)}
+                      onMouseEnter={() => setFeaturedCircuitId(c.id)}
+                      onFocus={() => setFeaturedCircuitId(c.id)}
+                      aria-pressed={selected}
+                      className="group grid w-full cursor-pointer grid-cols-[2.2rem_1fr] items-baseline gap-x-3 py-6 text-left sm:grid-cols-[3rem_1fr_auto] sm:gap-x-5 md:py-8"
+                    >
+                      <span className={"font-mono text-[13px] font-medium tabular-nums transition-colors " + (selected ? "text-[#A44A2D]" : "text-[#2B3324]/45")}>
+                        0{idx + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span
+                          className={
+                            "block font-serif text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.02] tracking-[-0.02em] transition-colors duration-300 " +
+                            (selected ? "text-[#2B3324]" : "text-[#2B3324]/40 group-hover:text-[#2B3324]/75")
+                          }
                         >
-                          See price <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
+                          {c.name}
+                        </span>
+                        <span className={"mt-3 block text-[13.5px] leading-relaxed transition-colors " + (selected ? "text-[#4E5543]" : "text-[#5B6250]/70")}>
+                          {c.days} days / {c.defaultNights} nights · Best {c.season}
+                        </span>
+                      </span>
+                      <span
+                        className={
+                          "col-start-2 mt-2 font-mono text-[15px] font-medium tabular-nums transition-colors sm:col-start-3 sm:mt-0 sm:text-[17px] " +
+                          (selected ? "text-[#2B3324]" : "text-[#2B3324]/45")
+                        }
+                      >
+                        {priceMode === "resident" ? formatKsh(c.residentKsh) : formatUsd(c.intlUsd)}
+                      </span>
+                    </button>
+
+                    {/* Mobile: the selected safari opens in place, under its name */}
+                    {selected && (
+                      <div className="pb-7 lg:hidden">
+                        <div className="relative aspect-[4/3] overflow-hidden">
+                          <img src={c.image} alt={c.name} className="h-full w-full object-cover" />
+                        </div>
+                        <p className="mt-4 text-[14.5px] leading-relaxed text-[#3E4536]">{c.tagline}</p>
+                        <ul className="mt-3 grid gap-1.5">
+                          {c.highlights.map((h) => (
+                            <li key={h} className="flex items-center gap-2.5 text-[13.5px] text-[#3E4536]">
+                              <span className="h-1 w-1 rotate-45 bg-[#A44A2D]" />
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          <button type="button" onClick={() => setDrawerCircuit(c)} className="border border-[#2B3324]/35 px-4 py-2.5 font-mono text-[13px] font-medium text-[#2B3324]">
+                            Itinerary
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              selectCircuitEverywhere(c.id);
+                              applyPrefill({ circuitId: c.id, tier: priceMode === "resident" ? "Kenya Resident KSh" : "International USD" });
+                              scrollTo("quote");
+                            }}
+                            className="inline-flex items-center gap-2 bg-[#2B3324] px-4 py-2.5 font-mono text-[13px] font-medium text-[#F6F3EA]"
+                          >
+                            See price <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+
+            <EditorialReveal delayMs={120} className="hidden lg:col-span-5 lg:block">
+              {(() => {
+                const c = CIRCUITS.find((x) => x.id === featuredCircuitId) ?? CIRCUITS[0];
+                return (
+                  <figure className="lg:sticky lg:top-24">
+                    <div className="relative aspect-[4/5] max-h-[640px] overflow-hidden bg-[#2B3324]">
+                      {CIRCUITS.map((x) => (
+                        <img
+                          key={x.id}
+                          src={x.image}
+                          alt={x.id === c.id ? x.name : ""}
+                          aria-hidden={x.id !== c.id}
+                          className={"absolute inset-0 h-full w-full object-cover transition-opacity duration-700 " + (x.id === c.id ? "opacity-100" : "opacity-0")}
+                        />
+                      ))}
+                      <span className="absolute left-4 top-4 bg-[#F6F3EA] px-2.5 py-1 text-[12.5px] font-medium text-[#2B3324]">Best {c.season}</span>
                     </div>
-                  </div>
-                </article>
-              </EditorialReveal>
-            ))}
+                    <figcaption className="mt-5">
+                      <p className="font-serif text-[22px] leading-snug text-[#2B3324]">{c.tagline}</p>
+                      <ul className="mt-4 grid gap-1.5 border-t border-[#2B3324]/20 pt-4">
+                        {c.highlights.map((h) => (
+                          <li key={h} className="flex items-center gap-2.5 text-[13.5px] text-[#3E4536]">
+                            <span className="h-1 w-1 rotate-45 bg-[#A44A2D]" />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#2B3324]/20 pt-4">
+                        <p className="font-mono text-[12.5px] text-[#5B6250]">
+                          From, per person sharing ·{" "}
+                          <span className="text-[#5B6250]">
+                            {priceMode === "resident" ? "≈ " + formatUsd(c.residentKsh / 129.5) : "≈ " + formatKsh(c.intlUsd * 129.5)}
+                          </span>
+                        </p>
+                        <div className="flex gap-2">
+                          <button type="button" onClick={() => setDrawerCircuit(c)} className="border border-[#2B3324]/35 px-4 py-2.5 font-mono text-[13px] font-medium text-[#2B3324] transition-colors hover:border-[#2B3324]">
+                            Itinerary
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              selectCircuitEverywhere(c.id);
+                              applyPrefill({ circuitId: c.id, tier: priceMode === "resident" ? "Kenya Resident KSh" : "International USD" });
+                              scrollTo("quote");
+                            }}
+                            className="inline-flex items-center gap-2 bg-[#2B3324] px-4 py-2.5 font-mono text-[13px] font-medium text-[#F6F3EA] transition-colors hover:bg-[#3C4633]"
+                          >
+                            See price <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </figcaption>
+                  </figure>
+                );
+              })()}
+            </EditorialReveal>
           </div>
         </div>
       </section>
