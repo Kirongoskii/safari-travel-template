@@ -83,7 +83,6 @@ function Logo({ dark = false }: { dark?: boolean }) {
 }
 
 export default function SafariExperience() {
-  const [activeRegionIdx, setActiveRegionIdx] = useState<number>(0);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [plannerOpen, setPlannerOpen] = useState(false);
@@ -262,11 +261,11 @@ export default function SafariExperience() {
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-7 pt-[104px] md:px-10 md:pb-9 md:pt-[120px] short:pt-[88px] short:pb-5">
-          <div className="max-w-5xl">
-            <p className="mb-3 font-mono text-[13.5px] font-medium text-[#E5BC6E]">
-              Direct bush flights from Wilson Airport · Private Kenyan guides
+          <div className="mx-auto max-w-[920px] text-center">
+            <p className="mb-4 font-mono text-[13px] font-medium uppercase tracking-[0.16em] text-[#E5BC6E]">
+              Wilson Airport · Private Kenyan Guides · Small Tented Camps
             </p>
-            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(3.1rem,7.2vw,6.6rem)] short:text-[clamp(2.6rem,9svh,4.8rem)] font-normal leading-[0.93] tracking-[-0.03em] text-[#FAF6EC] drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
+            <h1 className="animate-editorial-delay-1 font-serif text-[clamp(3rem,6.6vw,6rem)] short:text-[clamp(2.5rem,8.5svh,4.6rem)] font-normal leading-[0.96] tracking-[-0.025em] text-[#FAF6EC] drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
               Private Kenyan safaris, Mara to Diani.
             </h1>
           </div>
@@ -370,67 +369,6 @@ export default function SafariExperience() {
       </section>
 
       {/* ============ CIRCUITS ============ */}
-      
-      {/* TYPOGRAPHY-LED REGION SELECTOR */}
-      <section className="border-y border-[#F6F3EA]/10 bg-[#1B2117] px-5 py-20 text-[#FAF6EC] md:px-10 md:py-28">
-        <div className="mx-auto max-w-[1440px]">
-          <p className="mb-6 font-mono text-[13px] text-[#E5BC6E]">Where will your flight land?</p>
-          {(() => {
-            const regions = [
-              {
-                word: "MARA",
-                desc: "Private conservancy camps outside the main crowds — dawn lion tracks, river crossings, and sundowners on the escarpment.",
-                meta: "45 min flight from Nairobi · Year-round big cats",
-              },
-              {
-                word: "SAMBURU",
-                desc: "Red-earth northern wilderness along the Ewaso Nyiro river, home to reticulated giraffe, Grevy’s zebra, and Samburu guides.",
-                meta: "75 min flight · Untouched northern frontier",
-              },
-              {
-                word: "DIANI",
-                desc: "Barefoot coral-sand villas and dhow sails on the Indian Ocean to unwind after five mornings in the bush.",
-                meta: "Direct Mara-to-coast flights · Private beach villas",
-              },
-            ];
-            const cur = regions[activeRegionIdx] ?? regions[0];
-            return (
-              <div className="grid items-end gap-10 lg:grid-cols-12">
-                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Safari regions">
-                  {regions.map((r, idx) => {
-                    const isSel = idx === activeRegionIdx;
-                    return (
-                      <button
-                        key={r.word}
-                        type="button"
-                        role="tab"
-                        aria-selected={isSel}
-                        onClick={() => setActiveRegionIdx(idx)}
-                        className={
-                          "cursor-pointer text-left font-serif text-[clamp(3.4rem,8.4vw,7rem)] leading-[0.92] tracking-[-0.03em] transition-colors " +
-                          (isSel ? "text-[#E5BC6E]" : "text-[#FAF6EC]/20 hover:text-[#FAF6EC]/60")
-                        }
-                      >
-                        {r.word}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="border-t border-[#F6F3EA]/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-                  <p className="text-[19px] leading-relaxed text-[#FAF6EC]/90">{cur.desc}</p>
-                  <p className="mt-4 font-mono text-[13px] text-[#E5BC6E]">{cur.meta}</p>
-                  <a
-                    href="#quote"
-                    className="mt-7 inline-flex items-center gap-2.5 bg-[#E5BC6E] px-7 py-3.5 text-[14px] font-semibold text-[#1B2117] transition hover:bg-[#F0CB85]"
-                  >
-                    Price a {cur.word.toLowerCase()} itinerary <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      </section>
 
       <section id="circuits" className="scroll-mt-16 bg-[#E9E6D8] px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1440px]">
@@ -453,6 +391,35 @@ export default function SafariExperience() {
               ))}
             </div>
           </EditorialReveal>
+
+          {/* Typographic Expedition Route Log */}
+          <ol className="mt-8 divide-y divide-[#2B3324]/15 border-b border-[#2B3324]/15">
+            {CIRCUITS.map((c, idx) => (
+              <li key={`log-${c.id}`}>
+                <button
+                  type="button"
+                  onClick={() => setDrawerCircuit(c)}
+                  className="group grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-baseline gap-4 py-4 text-left transition-colors hover:bg-[#DFDAC8]/55 sm:gap-8 sm:px-3"
+                >
+                  <span className="font-mono text-[13px] font-semibold text-[#6F4C24]">
+                    0{idx + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <span className="font-serif text-[22px] leading-tight text-[#2B3324] group-hover:text-[#6F4C24] sm:text-[28px]">
+                      {c.name}
+                    </span>
+                    <span className="ml-3 hidden font-mono text-[12.5px] text-[#5B6250] md:inline">
+                      {c.days} days · Best {c.season}
+                    </span>
+                  </div>
+                  <span className="flex shrink-0 items-center gap-3 font-mono text-[13.5px] font-semibold tabular-nums text-[#2B3324]">
+                    {priceMode === "resident" ? formatKsh(c.residentKsh) : formatUsd(c.intlUsd)}
+                    <ArrowRight className="h-3.5 w-3.5 text-[#6F4C24] transition-transform group-hover:translate-x-1" />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
             {CIRCUITS.map((c, i) => (
